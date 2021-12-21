@@ -49,11 +49,31 @@ export class Task {
     } catch (err: any) {
     }
   }
-  return <div>
-    <input value={title}
-      onChange={(e) =>
-        setTitle(e.target.value)}
-    />
-    <button onClick={createTask}>Create Task</button>
-  </div>
+  return (
+    <div>
+      <input value={title}
+        onChange={(e) =>
+          setTitle(e.target.value)}
+      />
+      <button onClick={createTask}>Create Task</button>
+    </div>
+  )
+```
+## Get List
+```ts
+  const [tasks, setTasks] = useState([] as Task[]);
+
+  const loadTasks = useCallback(async () => {
+    const tasks = await taskRepo.find();
+    setTasks(tasks);
+  }, []);
+  useEffect(() => { loadTasks() }, [loadTasks]);
+```
+```tsx
+      <ul>
+        {tasks.map(task => (
+          <li key={task.id}>
+            {task.title}
+          </li>))}
+      </ul>
 ```
