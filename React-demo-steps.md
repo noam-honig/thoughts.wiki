@@ -22,8 +22,9 @@ app.use('/api/docs', swaggerUi.serve,
     swaggerUi.setup(api.openApiDoc({ title: 'remult-react-todo' })));
 ```
 
-# TOC
+# Agenda
 ```
+Agenda:
 * Create a Task Entity
 * Define the API
 * Add CRUD functionality in the ReactApp
@@ -58,6 +59,7 @@ const createTask = async () => {
     setTitle('');
 
   } catch (err: any) {
+    console.log(err);
   }
 }
 return (
@@ -106,7 +108,7 @@ export const TaskEditor: React.FC<{ task: Task }> = ({ task }) => {
         try {
             remult.repo(Task).save({ ...task, title, completed });
         } catch (err: any) {
-
+            console.log(err);
         }
     };
     return <span>
@@ -216,13 +218,14 @@ const setAll = async (completed: boolean) => {
   loadTasks();
 }
 ```
+**DON'T FORGET TO ALLOW API UPDATE**
 ```tsx
 <div>
    <button onClick={() => setAll(true)}>Set all as completed</button>
    <button onClick={() => setAll(false)}>Set all as uncompleted</button>
 </div>
 ```
-**DON'T FORGET TO ALLOW API UPDATE**
+
 ```ts
 export class TaskService {
     @BackendMethod({ allowed: true })
@@ -235,7 +238,7 @@ export class TaskService {
     }
 }
 ```
-### Optional regular get
+### Optional regular Post
 ```ts
 app.post('/api/mySetAll', async (req, res) => {
     const remult = await api.getRemult(req);
