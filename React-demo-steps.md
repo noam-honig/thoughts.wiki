@@ -35,3 +35,25 @@ export class Task {
 3. Show swagger
 4. Add allowApiCrud
 5. post in swagger
+
+# App.tsx
+1. add `taskRepo`
+2. Add textbox and button
+```tsx
+  const [title, setTitle] = useState('');
+  const createTask = async () => {
+    try {
+      await taskRepo.save({ title });
+      setTitle('');
+
+    } catch (err: any) {
+    }
+  }
+  return <div>
+    <input value={title}
+      onChange={(e) =>
+        setTitle(e.target.value)}
+    />
+    <button onClick={createTask}>Create Task</button>
+  </div>
+```
