@@ -1,7 +1,24 @@
-Welcome to the thoughts wiki!
+# Setup
+```sh
+md remult-react-todo
+cd remult-react-todo
+git init
+git pull https://github.com/remult/remult-react-todo.git
+npm i
+npm i swagger-ui-express
+npm i --save-dev @types/swagger-ui-express
+```
+1. Review server/index.ts
+2. Review common.ts
+3. Add Swagger
 
-# 1 title 1
-do something
-## title 2
-# 2 title 2
-do something else
+```ts
+import swaggerUi from 'swagger-ui-express';
+```
+```ts
+let api = remultExpress();
+app.use(api);
+app.use('/api/docs', swaggerUi.serve,
+    swaggerUi.setup(api.openApiDoc({ title: 'remult-react-todo' })));
+```
+
