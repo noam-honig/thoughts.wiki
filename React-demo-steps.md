@@ -22,3 +22,13 @@ app.use('/api/docs', swaggerUi.serve,
     swaggerUi.setup(api.openApiDoc({ title: 'remult-react-todo' })));
 ```
 
+# Task
+```ts
+export class Task {
+    id: string = '';
+    title: string = '';
+    completed: boolean = false;
+}
+```
+1. Decorators `@Entity` `@Field@ & @`
+2. Add to `server/index.ts`
