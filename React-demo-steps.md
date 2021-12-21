@@ -22,6 +22,17 @@ app.use('/api/docs', swaggerUi.serve,
     swaggerUi.setup(api.openApiDoc({ title: 'remult-react-todo' })));
 ```
 
+# TOC
+```
+* Create a Task Entity
+* Define the API
+* Add CRUD functionality in the ReactApp
+* Paging, Sorting and Filtering
+* Validation
+* Authorization
+* Server side Logic
+```
+
 # Task
 ```ts
 export class Task {
@@ -30,7 +41,7 @@ export class Task {
     completed: boolean = false;
 }
 ```
-1. Decorators `@Entity` `@Field@ & @`
+1. Decorators `@Entity` `@Field` & `@UuidField`
 2. Add to `server/index.ts`
 3. Show swagger
 4. Add allowApiCrud
@@ -40,40 +51,203 @@ export class Task {
 1. add `taskRepo`
 2. Add textbox and button
 ```tsx
-  const [title, setTitle] = useState('');
-  const createTask = async () => {
-    try {
-      await taskRepo.save({ title });
-      setTitle('');
+const [title, setTitle] = useState('');
+const createTask = async () => {
+  try {
+    await taskRepo.save({ title });
+    setTitle('');
 
-    } catch (err: any) {
-    }
+  } catch (err: any) {
   }
-  return (
-    <div>
-      <input value={title}
-        onChange={(e) =>
-          setTitle(e.target.value)}
-      />
-      <button onClick={createTask}>Create Task</button>
-    </div>
-  )
+}
+return (
+  <div>
+    <input value={title}
+      onChange={(e) =>
+        setTitle(e.target.value)}
+    />
+    <button onClick={createTask}>Create Task</button>
+  </div>
+)
 ```
 ## Get List
 ```ts
-  const [tasks, setTasks] = useState([] as Task[]);
+const [tasks, setTasks] = useState([] as Task[]);
 
-  const loadTasks = useCallback(async () => {
-    const tasks = await taskRepo.find();
-    setTasks(tasks);
-  }, []);
-  useEffect(() => { loadTasks() }, [loadTasks]);
+const loadTasks = useCallback(async () => {
+  const tasks = await taskRepo.find();
+  setTasks(tasks);
+}, []);
+useEffect(() => { loadTasks() }, [loadTasks]);
 ```
 ```tsx
-      <ul>
-        {tasks.map(task => (
-          <li key={task.id}>
-            {task.title}
-          </li>))}
-      </ul>
+<ul>
+  {tasks.map(task => (
+    <li key={task.id}>
+      {task.title}
+    </li>))}
+</ul>
+```
+1. Add `loadTasks` to `createTask`
+## Task Editor
+```ts
+import { useEffect, useState } from "react";
+import { Task } from "./Task";
+import { remult } from './common';
+
+export const TaskEditor: React.FC<{ task: Task }> = ({ task }) => {
+    const [title, setTitle] = useState(task.title);
+    const [completed, setCompleted] = useState(task.completed);
+    useEffect(() => {
+        setCompleted(task.completed);
+    }, [task]);
+
+    const save = () => {
+        try {
+            remult.repo(Task).save({ ...task, title, completed });
+        } catch (err: any) {
+
+        }
+    };
+    return <span>
+        <input
+            checked={completed}
+            type="checkbox"
+            onChange={e =>
+                setCompleted(e.target.checked)
+            }
+        />
+        <input
+            value={title}
+            onChange={e =>
+                setTitle(e.target.value)
+            }
+            style={{ textDecoration: completed ? 'line-through' : undefined! }}
+        />
+        <button onClick={() => save()}
+        >save</button>
+    </span>
+}
+```
+```tsx
+<TaskEditor task={task} />
+```
+# Sorting and Filtering
+limit, page, orderby, where
+
+# Validation
+```ts
+@Field({
+   validate: Validators.required
+})
+```
+1. Show client side validation (**Refresh before**) and show console.
+2. Show on swagger
+## Show error in react
+```ts
+const [error, setError] = useState('');
+```
+```ts
+const createTask = async () => {
+  try {
+    setError('');
+    await taskRepo.save({ title });
+    setTitle('');
+    loadTasks();
+  } catch (err: any) {
+    setError(err.message);
+  }
+}
+```
+```tsx
+<div>{error}</div>
+```
+#### optional variation
+```ts
+} catch (err: any) {
+  let errors = err.modelState as Task;
+  setError(errors.title);
+}
+```
+
+## Custom Validation
+```ts
+@Field<Task, string>({
+    validate: (self, ref) => {
+        if (self.title.length < 3)
+            ref.error = "Too Short";
+    }
+})
+```
+
+## lastUpdated
+```ts
+@Field()
+lastUpdated: Date = new Date();
+```
+```ts
+@Entity<Task>("tasks", {
+    allowApiCrud: true,
+    saving: self => {
+        self.lastUpdated = new Date()
+    }
+})
+```
+Prevent user update
+```ts
+@Field({ allowApiUpdate: false })
+lastUpdated: Date = new Date();
+```
+
+## Authorization
+```ts
+
+allowApiInsert: Allow.authenticated,
+allowApiUpdate: "admin",
+allowApiDelete: (r, self) => r.authenticated() && !self?.completed,
+```
+## Backend methods
+```ts
+const setAll = async (completed: boolean) => {
+  for (const task of await taskRepo.find()) {
+    task.completed = completed;
+    await taskRepo.save(task);
+  }
+  loadTasks();
+}
+```
+```tsx
+<div>
+   <button onClick={() => setAll(true)}>Set all as completed</button>
+   <button onClick={() => setAll(false)}>Set all as uncompleted</button>
+</div>
+```
+**DON'T FORGET TO ALLOW API UPDATE**
+```ts
+export class TaskService {
+    @BackendMethod({ allowed: true })
+    static async setAll(completed: boolean, remult?: Remult) {
+        const taskRepo = remult!.repo(Task);
+        for (const task of await taskRepo.find()) {
+            task.completed = completed;
+            await taskRepo.save(task);
+        }
+    }
+}
+```
+### Optional regular get
+```ts
+app.post('/api/mySetAll', async (req, res) => {
+    const remult = await api.getRemult(req);
+    const taskRepo = remult!.repo(Task);
+    for (const task of await taskRepo.find()) {
+        task.completed = req.body.completed;
+        await taskRepo.save(task);
+    }
+    res.send();
+});
+```
+
+```ts
+axios.post('/api/mySetAll', { completed });
 ```
