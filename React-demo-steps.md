@@ -32,3 +32,6 @@ export class Task {
 ```
 1. Decorators `@Entity` `@Field@ & @`
 2. Add to `server/index.ts`
+3. Show swagger
+4. Add allowApiCrud
+5. post in swagger
