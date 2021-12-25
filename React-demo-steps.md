@@ -166,10 +166,22 @@ const createTask = async () => {
 ```
 #### optional variation
 ```ts
-} catch (err: any) {
-  let errors = err.modelState as Task;
-  setError(errors.title);
+const [error, setError] = useState<ErrorInfo<Task>>();
+```
+```ts
+const createTask = async () => {
+  try {
+    setError(undefined);
+    await taskRepo.save({ title });
+    setTitle('');
+    loadTasks();
+  } catch (err: any) {
+    setError(err);
+  }
 }
+```
+```tsx
+<div>{error?.modelState?.title}</div>
 ```
 
 ## Custom Validation
