@@ -74,13 +74,15 @@ return (
 ```
 ## Get List
 ```ts
-const [tasks, setTasks] = useState([] as Task[]);
-
-const loadTasks = useCallback(async () => {
-  const tasks = await taskRepo.find();
-  setTasks(tasks);
-}, []);
-useEffect(() => { loadTasks() }, [loadTasks]);
+  const [tasks, setTasks] = useState([] as Task[]);
+  const [loadTasks, setLoadTasks] = useState(true);
+  
+  useEffect(() => {
+    if (loadTasks) {
+      setLoadTasks(false);
+      taskRepo.find().then(setTasks);
+    }
+  }, [loadTasks]);
 ```
 ```tsx
 <ul>
@@ -90,7 +92,7 @@ useEffect(() => { loadTasks() }, [loadTasks]);
     </li>))}
 </ul>
 ```
-1. Add `loadTasks` to `createTask`
+1. Add `setLoadTasks(true)` to `createTask`
 ## Task Editor
 ```ts
 import { useEffect, useState } from "react";
@@ -155,7 +157,7 @@ const createTask = async () => {
     setError('');
     await taskRepo.save({ title });
     setTitle('');
-    loadTasks();
+    setLoadTasks(true);
   } catch (err: any) {
     setError(err.message);
   }
@@ -174,7 +176,7 @@ const createTask = async () => {
     setError(undefined);
     await taskRepo.save({ title });
     setTitle('');
-    loadTasks();
+    setLoadTasks(true);
   } catch (err: any) {
     setError(err);
   }
@@ -227,7 +229,7 @@ const setAll = async (completed: boolean) => {
     task.completed = completed;
     await taskRepo.save(task);
   }
-  loadTasks();
+  setLoadTasks(true);
 }
 ```
 **DON'T FORGET TO ALLOW API UPDATE**
