@@ -21,6 +21,14 @@ app.use(api);
 app.use('/api/docs', swaggerUi.serve,
     swaggerUi.setup(api.openApiDoc({ title: 'remult-react-todo' })));
 ```
+### Concurrently
+```sh
+npm i -D concurrently
+```
+
+```json
+"dev": "concurrently --prefix \"[{name}]\" --names \"API-SERVER,DEV-REACT\" -c \"bgBlue.bold,bgGreen.bold\" \"npm run dev-node\" \"npm run dev-react\""
+```
 
 # Agenda
 ```
