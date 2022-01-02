@@ -105,7 +105,7 @@ return (
 ## Task Editor
 ```ts
 import { useEffect, useState } from "react";
-import { Task } from "./Task";
+import { Task } from "./shared/Task";
 import { remult } from './common';
 
 export const TaskEditor: React.FC<{ task: Task }> = ({ task }) => {
@@ -117,7 +117,7 @@ export const TaskEditor: React.FC<{ task: Task }> = ({ task }) => {
 
     const save = () => {
         try {
-            remult.repo(Task).save({ ...task, title, completed });
+            await remult.repo(Task).save({ ...task, title, completed });
         } catch (err: any) {
             console.log(err);
         }
