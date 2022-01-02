@@ -198,9 +198,9 @@ const createTask = async () => {
 ## Custom Validation
 ```ts
 @Field<Task, string>({
-    validate: (self, ref) => {
-        if (self.title.length < 3)
-            ref.error = "Too Short";
+    validate: (task, fieldRef) => {
+        if (task.title.length < 3)
+            fieldRef.error = "Too Short";
     }
 })
 ```
@@ -213,8 +213,8 @@ lastUpdated: Date = new Date();
 ```ts
 @Entity<Task>("tasks", {
     allowApiCrud: true,
-    saving: self => {
-        self.lastUpdated = new Date()
+    saving: task => {
+        task.lastUpdated = new Date()
     }
 })
 ```
@@ -229,7 +229,7 @@ lastUpdated: Date = new Date();
 
 allowApiInsert: Allow.authenticated,
 allowApiUpdate: "admin",
-allowApiDelete: (r, self) => r.authenticated() && !self?.completed,
+allowApiDelete: (remult, task) => r.authenticated() && !task?.completed,
 ```
 ## Backend methods
 ```ts
