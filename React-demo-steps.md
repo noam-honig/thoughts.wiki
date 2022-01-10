@@ -115,7 +115,7 @@ export const TaskEditor: React.FC<{ task: Task }> = ({ task }) => {
         setCompleted(task.completed);
     }, [task]);
 
-    const save = () => {
+    const save = async () => {
         try {
             await remult.repo(Task).save({ ...task, title, completed });
         } catch (err: any) {
