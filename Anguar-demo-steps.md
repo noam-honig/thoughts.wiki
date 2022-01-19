@@ -48,6 +48,23 @@ export class Task {
 4. Add allowApiCrud
 5. post in swagger
 
+# create rows variation
+```ts
+let api = remultExpress({
+    initApi: async remult => {
+        if (await remult.repo(Task).count() == 0) {
+            remult.repo(Task).insert([
+                { title: "Task a" },
+                { title: "Task b", completed: true },
+                { title: "Task c" },
+                { title: "task d" },
+                { title: "task f", completed: true }
+            ]);
+        }
+    }
+});
+```
+
 # app.component.ts
 1. add `taskRepo`
 2. Add textbox and button
@@ -129,9 +146,9 @@ limit, page, orderby, where
 ## Custom Validation
 ```ts
 @Field<Task, string>({
-    validate: (self, ref) => {
-        if (self.title.length < 3)
-            ref.error = "Too Short";
+    validate: (task, fieldRef) => {
+        if (task.title.length < 3)
+            fieldRef.error = "Too Short";
     }
 })
 ```
@@ -144,8 +161,8 @@ lastUpdated: Date = new Date();
 ```ts
 @Entity<Task>("tasks", {
     allowApiCrud: true,
-    saving: self => {
-        self.lastUpdated = new Date()
+    saving: task => {
+        task.lastUpdated = new Date()
     }
 })
 ```
@@ -160,7 +177,7 @@ lastUpdated: Date = new Date();
 
 allowApiInsert: Allow.authenticated,
 allowApiUpdate: "admin",
-allowApiDelete: (r, self) => r.authenticated() && !self?.completed,
+allowApiDelete: (r, task) => r.authenticated() && !task?.completed,
 ```
 ## Backend methods
 ```ts
