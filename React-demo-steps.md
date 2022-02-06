@@ -35,7 +35,7 @@ Agenda:
 * Server side Logic
 ```
 
-# Task
+# Task - create in shared
 ```ts
 export class Task {
     id: string = '';
@@ -56,7 +56,7 @@ let api = remultExpress({
                 { title: "Task b", completed: true },
                 { title: "Task c" },
                 { title: "task d" },
-                { title: "task f", completed: true }
+                { title: "task e", completed: true }
             ]);
         }
 
@@ -71,6 +71,26 @@ let api = remultExpress({
 
 # App.tsx
 1. add `taskRepo`
+
+## Get List
+```ts
+  const [tasks, setTasks] = useState<Task[]>([]);
+  const loadTasks = useCallback(
+    () => taskRepo.find().then(setTasks)
+    , []);
+  useEffect(() => {
+    loadTasks();
+  }, [loadTasks]);
+```
+```tsx
+<ul>
+  {tasks.map(task => (
+    <li key={task.id}>
+      {task.title}, {task.completed?✔:''F}
+    </li>))}
+</ul>
+```
+
 2. Add textbox and button
 ```tsx
 const [title, setTitle] = useState('');
@@ -78,6 +98,7 @@ const createTask = async () => {
   try {
     await taskRepo.save({ title });
     setTitle('');
+    loadTasks()
 
   } catch (err: any) {
     console.log(err);
@@ -93,27 +114,7 @@ return (
   </div>
 )
 ```
-## Get List
-```ts
-  const [tasks, setTasks] = useState([] as Task[]);
-  const [loadTasks, setLoadTasks] = useState(true);
-  
-  useEffect(() => {
-    if (loadTasks) {
-      setLoadTasks(false);
-      taskRepo.find().then(setTasks);
-    }
-  }, [loadTasks]);
-```
-```tsx
-<ul>
-  {tasks.map(task => (
-    <li key={task.id}>
-      {task.title}
-    </li>))}
-</ul>
-```
-1. Add `setLoadTasks(true)` to `createTask`
+
 ## Task Editor
 ```ts
 import { useEffect, useState } from "react";
