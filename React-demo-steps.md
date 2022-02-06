@@ -90,13 +90,18 @@ let api = remultExpress({
     </li>))}
 </ul>
 ```
+# Sorting and Filtering
+limit, page, orderby, where
+
+# Insert and crud 
+1. remember allow api crud
 
 2. Add textbox and button
 ```tsx
 const [title, setTitle] = useState('');
 const createTask = async () => {
   try {
-    await taskRepo.save({ title });
+    await taskRepo.insert({ title });
     setTitle('');
     loadTasks()
 
@@ -158,8 +163,7 @@ export const TaskEditor: React.FC<{ task: Task }> = ({ task }) => {
 ```tsx
 <TaskEditor task={task} />
 ```
-# Sorting and Filtering
-limit, page, orderby, where
+
 
 # Validation
 ```ts
@@ -286,7 +290,8 @@ app.post('/api/mySetAll', async (req, res) => {
     res.send();
 });
 ```
+* DON'T FORGET TO PLACE THIS AFTER `app.use(api)`
 
 ```ts
-axios.post('/api/mySetAll', { completed });
+await axios.post('/api/mySetAll', { completed });
 ```
