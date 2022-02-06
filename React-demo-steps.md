@@ -86,7 +86,7 @@ let api = remultExpress({
 <ul>
   {tasks.map(task => (
     <li key={task.id}>
-      {task.title}, {task.completed?✔:''F}
+      {task.title} {task.completed ? '✔' : ''}
     </li>))}
 </ul>
 ```
