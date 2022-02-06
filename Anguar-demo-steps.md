@@ -48,23 +48,6 @@ export class Task {
 4. Add allowApiCrud
 5. post in swagger
 
-# create rows variation
-```ts
-let api = remultExpress({
-    initApi: async remult => {
-        if (await remult.repo(Task).count() == 0) {
-            remult.repo(Task).insert([
-                { title: "Task a" },
-                { title: "Task b", completed: true },
-                { title: "Task c" },
-                { title: "task d" },
-                { title: "task f", completed: true }
-            ]);
-        }
-    }
-});
-```
-
 # app.component.ts
 1. add `taskRepo`
 2. Add textbox and button
