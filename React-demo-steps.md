@@ -86,7 +86,8 @@ let api = remultExpress({
 <ul>
   {tasks.map(task => (
     <li key={task.id}>
-      {task.title} {task.completed ? '✔' : ''}
+    <input checked={task.completed} type="checkbox" />
+      {task.title}
     </li>))}
 </ul>
 ```
