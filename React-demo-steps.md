@@ -99,8 +99,8 @@ limit, page, orderby, where
 # crud
 add setTaskInfo
 ```ts
-const setTaskInfo = (task: Task, updateValue: Partial<Task>) => {
-  setTasks(tasks.map(t => t === task ? { ...task, ...updateValue } : t));
+const handleChange = (task: Task, values: Partial<Task>) => {
+  setTasks(tasks.map(t => t === task ? { ...task, ...values } : t));
 }
 ```
 
