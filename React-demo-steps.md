@@ -78,13 +78,14 @@ let api = remultExpress({
 
 ## Get List
 ```ts
+const taskRepo = remult.repo(Task);
+function fetchTasks() {
+  return taskRepo.find();
+}
+
   const [tasks, setTasks] = useState<Task[]>([]);
-  const loadTasks = useCallback(
-    () => taskRepo.find().then(setTasks)
-    , []);
-  useEffect(() => {
-    loadTasks();
-  }, [loadTasks]);
+ 
+  useEffect(() => { fetchTasks(); }, []);
 ```
 ```tsx
 {tasks.map(task => (
@@ -106,7 +107,7 @@ const handleChange = (task: Task, values: Partial<Task>) => {
 
 ## add save
 ```ts
-const save = async (task: Task) => {
+const saveTask = async (task: Task) => {
   const updatedTask = await taskRepo.save(task);
   setTasks(tasks.map(t => t === task ? updatedTask : t));
 }
@@ -159,10 +160,10 @@ catch (error: any) {
 
 ## Custom Validation
 ```ts
-@Field<Task, string>({
-    validate: (task, fieldRef) => {
+@Fields.string<Task>({
+    validate: (task) => {
         if (task.title.length < 3)
-            fieldRef.error = "Too Short";
+            throw Error("Too Short");
     }
 })
 ```
@@ -191,7 +192,7 @@ allowApiDelete: (remult, task) => r.authenticated() && !task?.completed,
 ```
 ## Backend methods
 ```ts
-const [reload, setReload] = useState({});
+
  add to use effect
 ...
 const setAll = async (completed: boolean) => {
@@ -199,7 +200,7 @@ const setAll = async (completed: boolean) => {
     task.completed = completed;
     await taskRepo.save(task);
   }
-  setReload({});
+  fetchTasks().then(setTasks);
 }
 ```
 **DON'T FORGET TO ALLOW API UPDATE**
