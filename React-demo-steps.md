@@ -35,6 +35,14 @@ Agenda:
 * Server side Logic
 ```
 
+## pre
+In this video, we will create a full-stack app, using react as the front end and Node js as the backend with remult.
+Remult allows you to write your CRUD code once and reuse it as the model both for the frontend and backend.
+
+## Entity
+The @Entity decorator tells remult that this class is an entity class – it’ll be used as a model for the front-end code, back-end code, API endpoints, and the database. 
+
+
 # Task - create in shared
 ```ts
 import { Entity, Fields } from "remult";
