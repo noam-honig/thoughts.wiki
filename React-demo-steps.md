@@ -190,6 +190,126 @@ allowApiInsert: Allow.authenticated,
 allowApiUpdate: "admin",
 allowApiDelete: (remult, task) => r.authenticated() && !task?.completed,
 ```
+### server/index.ts
+```ts
+import { expressjwt } from 'express-jwt';
+
+app.use(expressjwt({
+    secret: process.env.NODE_ENV === "production"?
+      process.env.TOKEN_SIGN_KEY!:
+      "my secret key",
+    credentialsRequired: false,
+    algorithms: ['HS256']
+}));
+```
+### common.ts
+```ts
+import axios from 'axios';
+import jwtDecode from 'jwt-decode';
+import { Remult } from "remult";
+
+export const remult = new Remult(axios);
+
+const AUTH_TOKEN_KEY = "authToken";
+
+export function setAuthToken(token: string | null) {
+   if (token) {
+      remult.setUser(jwtDecode(token));
+      sessionStorage.setItem(AUTH_TOKEN_KEY, token);
+   }
+   else {
+      remult.setUser(undefined!);
+      sessionStorage.removeItem(AUTH_TOKEN_KEY);
+   }
+}
+
+// Initialize the auth token from session storage when the application loads
+setAuthToken(sessionStorage.getItem(AUTH_TOKEN_KEY));
+
+axios.interceptors.request.use(config => {
+   const token = sessionStorage.getItem(AUTH_TOKEN_KEY);
+   if (token)
+      config.headers!["Authorization"] = "Bearer " + token;
+   return config;
+});
+
+```
+### authController.ts
+```ts
+import * as jwt from 'jsonwebtoken';
+import { BackendMethod } from 'remult';
+
+export class AuthController {
+    @BackendMethod({ allowed: true })
+    static async signIn(username: string) {
+        const validUsers = [
+            { id: "1", name: "Jane", roles: ["admin"] },
+            { id: "2", name: "Steve", roles: [] }
+        ];
+        const user = validUsers.find(user => user.name === username);
+        if (!user)
+            throw new Error("Invalid User");
+        return jwt.sign(user, process.env.NODE_ENV === "production"? process.env.TOKEN_SIGN_KEY!:"my secret key");
+    }
+}
+```
+###
+### common.ts
+```ts
+import axios from 'axios';
+import jwtDecode from 'jwt-decode';
+import { Remult } from "remult";
+
+export const remult = new Remult(axios);
+
+const AUTH_TOKEN_KEY = "authToken";
+
+export function setAuthToken(token: string | null) {
+   if (token) {
+      remult.setUser(jwtDecode(token));
+      sessionStorage.setItem(AUTH_TOKEN_KEY, token);
+   }
+   else {
+      remult.setUser(undefined!);
+      sessionStorage.removeItem(AUTH_TOKEN_KEY);
+   }
+}
+
+// Initialize the auth token from session storage when the application loads
+setAuthToken(sessionStorage.getItem(AUTH_TOKEN_KEY));
+
+axios.interceptors.request.use(config => {
+   const token = sessionStorage.getItem(AUTH_TOKEN_KEY);
+   if (token)
+      config.headers!["Authorization"] = "Bearer " + token;
+   return config;
+});
+```
+### app.tsx
+```ts
+  const [username, setUsername] = useState("");
+  const signIn = async () => {
+    setAuthToken(await AuthController.signIn(username));
+    fetchTasks().then(setTasks);
+  }
+  const signOut = () => {
+    setAuthToken(null);
+    setTasks([]);
+  }
+  if (!remult.authenticated())
+    return (<div>
+      <p>
+        <input value={username} onChange={e => setUsername(e.target.value)} />
+        <button onClick={signIn}>Sign in</button> <span style={{ color: 'green' }}></span>
+      </p>
+    </div>);
+
+  return (
+    <div>
+      <p>
+        Hi {remult.user.name} <button onClick={signOut}>Sign out </button>
+      </p>
+```
 ## Backend methods
 ```ts
 
@@ -217,8 +337,7 @@ export class TasksController {
     static async setAll(completed: boolean, remult?: Remult) {
         const taskRepo = remult!.repo(Task);
         for (const task of await taskRepo.find()) {
-            task.completed = completed;
-            await taskRepo.save(task);
+          await taskRepo.save({ ...task, completed });
         }
     }
 }
