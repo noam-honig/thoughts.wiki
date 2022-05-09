@@ -217,9 +217,10 @@ package.json
 import { expressjwt } from 'express-jwt';
 
 app.use(expressjwt({
-    secret: process.env.NODE_ENV === "production"?
-      process.env.TOKEN_SIGN_KEY!:
-      "my secret key",
+    secret: 
+      process.env.NODE_ENV === "production"
+        ? process.env.TOKEN_SIGN_KEY!
+        : "my secret key",
     credentialsRequired: false,
     algorithms: ['HS256']
 }));
@@ -271,9 +272,10 @@ export class AuthController {
         const user = validUsers.find(user => user.name === username);
         if (!user)
             throw new Error("Invalid User");
-        return jwt.sign(user, process.env.NODE_ENV === "production" ? 
-           process.env.TOKEN_SIGN_KEY!:
-           "my secret key");
+        return jwt.sign(user, 
+        process.env.NODE_ENV === "production" 
+          ? process.env.TOKEN_SIGN_KEY!
+          : "my secret key");
     }
 }
 ```
