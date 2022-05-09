@@ -190,6 +190,20 @@ allowApiInsert: Allow.authenticated,
 allowApiUpdate: "admin",
 allowApiDelete: (remult, task) => r.authenticated() && !task?.completed,
 ```
+
+### setup
+```sh
+npm i jsonwebtoken jwt-decode express-jwt
+npm i --save-dev @types/jsonwebtoken 
+```
+
+package.json
+```json
+"browser": {
+   "jsonwebtoken": false
+}
+```
+
 ### server/index.ts
 ```ts
 import { expressjwt } from 'express-jwt';
