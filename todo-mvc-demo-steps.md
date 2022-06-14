@@ -1,3 +1,9 @@
+```sh
+npx degit noam-honig/todo-mvc todo-mvc
+cd todo-mvc
+npm i
+```
+
 1. Review App.tsx.
 2. Review Setup:
    1. `server/index`, `api` and `common`
