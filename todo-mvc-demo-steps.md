@@ -1,8 +1,19 @@
 ```sh
-npx degit noam-honig/todo-mvc todo-mvc
+git clone https://github.com/noam-honig/todo-mvc.git
 cd todo-mvc
 npm i
 ```
+TODO:
+noam-todo:
+1. move to "backend,frontend,shared" folders
+2. task.ts - in frontend
+3. Manually create api, common and index.
+4. remove favicon, logo.svg, keep only app and main.
+5. consider having postman ready with put request
+6. add defautl values on the turn to tasl
+
+
+
 
 1. Review App.tsx.
 2. Review Setup:
