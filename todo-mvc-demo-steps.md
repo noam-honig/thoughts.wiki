@@ -5,19 +5,30 @@ npm i
 ```
 TODO:
 noam-todo:
-1. move to "backend,frontend,shared" folders
-2. task.ts - in frontend
 3. Manually create api, common and index.
-4. remove favicon, logo.svg, keep only app and main.
 5. consider having postman ready with put request
-6. add defautl values on the turn to tasl
 
 
 
 
 1. Review App.tsx.
 2. Review Setup:
-   1. `server/index`, `api` and `common`
+~src/backend/index.ts~
+```ts
+const app = express();
+
+app.listen(3002, () => console.log("Server started"));
+```
+~src/backend/api.ts~
+```ts
+import { remultExpress } from 'remult/remult-express';
+
+export const api = remultExpress();
+```
+```ts
+export const remult = new Remult(axios); 
+```
+
 3. Entity:
    1. Class & Decorators - The @Entity decorator tells remult that this class is an entity class –
  
