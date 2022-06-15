@@ -13,21 +13,20 @@ noam-todo:
 
 1. Review App.tsx.
 2. Review Setup:
-~src/backend/index.ts~
+
+*src/backend/index.ts*
 ```ts
 const app = express();
 
 app.listen(3002, () => console.log("Server started"));
 ```
-~src/backend/api.ts~
+*src/backend/api.ts*
 ```ts
 import { remultExpress } from 'remult/remult-express';
 
 export const api = remultExpress();
 ```
-```ts
-export const remult = new Remult(axios); 
-```
+
 
 3. Entity:
    1. Class & Decorators - The @Entity decorator tells remult that this class is an entity class –
@@ -35,8 +34,13 @@ export const remult = new Remult(axios);
    **it’ll be used as a model for the front-end code, back-end code, API endpoints, and the database.** 
 
    1. initApi
+
+*src/frontend/common.ts*
+```ts
+export const remult = new Remult(axios); 
+```
    2. fetchTasks
-   3. Update `tasks.json` for completed tasks
+
 5. Paging, Sorting and Filtering 
    1. completed: hideCompleted ? false : undefined
 6. CRUD
