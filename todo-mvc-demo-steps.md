@@ -14,8 +14,9 @@ npm i
 5. Most of my career, business/enterprise applications(banking, insurance, accounting, retail)
 6. Desktop to web
 7. Large applications with scattered logic
-8. Boilerplate, GET, PUT, POST, Delete, authentication, validation
-9. Limited my agility and constant errors
+8. For every entity i needed several endpoints and lots of code, with many entities it became too big
+9. Boilerplate, GET, PUT, POST, Delete, authentication, validation
+10. Limited my agility and constant errors
 ## Hagai
 10. Decided to build what i wanted
 11. Created the Hagai app, back office and volunteer web app
