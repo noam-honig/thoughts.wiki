@@ -3,15 +3,34 @@ git clone https://github.com/noam-honig/todo-mvc.git
 cd todo-mvc
 npm i
 ```
-TODO:
-noam-todo:
-3. Manually create api, common and index.
-5. consider having postman ready with put request
+# intros
+## Me
+1. Founder & CEO of Firefly Migration - my Day job.
+2. Done a lot of .NET code, today do typescript and node
+3. Volunteer Full Stack developer, most significant project Hagai App
+4. 55K 4Inch
+   
+## what
+5. Most of my career, business/enterprise applications(banking, insurance, accounting, retail)
+6. Desk top to web
+7. Large applications with scattered logic
+8. Boilerplate, GET, PUT, POST, Delete, authentication, validation
+9. Limited my agility and constant errors
+## Hagai
+10. Decided to build what i wanted
+11. Created the Hagai app, back office and volunteer web app
+12. Open source from day one
+13. Covid came, idf etc..
+14. Validate remult at scale (also security, penetration testing etc../)
+15. For this I received the presidential award for volunteering 
 
+## remult
+1. Together with yoni my pair programmer, we named it `remult`, polished the api, wrote tutorials and docs and posted on Hacker createNewTask
+2. Got great feedback and 500 stars - and we push forward
 
+# Dev Demo
 
-
-1. Review App.tsx.
+1. Review App.tsx & **Task.ts**.
 2. Review Setup:
 
 *src/backend/index.ts*
