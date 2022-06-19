@@ -12,7 +12,7 @@ npm i
    
 ## what
 5. Most of my career, business/enterprise applications(banking, insurance, accounting, retail)
-6. Desk top to web
+6. Desktop to web
 7. Large applications with scattered logic
 8. Boilerplate, GET, PUT, POST, Delete, authentication, validation
 9. Limited my agility and constant errors
