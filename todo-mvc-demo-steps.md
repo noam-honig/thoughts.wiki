@@ -1,14 +1,46 @@
+```sh
+git clone https://github.com/noam-honig/todo-mvc.git
+cd todo-mvc
+npm i
+```
+TODO:
+noam-todo:
+3. Manually create api, common and index.
+5. consider having postman ready with put request
+
+
+
+
 1. Review App.tsx.
 2. Review Setup:
-   1. `server/index`, `api` and `common`
+
+*src/backend/index.ts*
+```ts
+const app = express();
+
+app.listen(3002, () => console.log("Server started"));
+```
+*src/backend/api.ts*
+```ts
+import { remultExpress } from 'remult/remult-express';
+
+export const api = remultExpress();
+```
+
+
 3. Entity:
    1. Class & Decorators - The @Entity decorator tells remult that this class is an entity class –
  
    **it’ll be used as a model for the front-end code, back-end code, API endpoints, and the database.** 
 
    1. initApi
+
+*src/frontend/common.ts*
+```ts
+export const remult = new Remult(axios); 
+```
    2. fetchTasks
-   3. Update `tasks.json` for completed tasks
+
 5. Paging, Sorting and Filtering 
    1. completed: hideCompleted ? false : undefined
 6. CRUD
