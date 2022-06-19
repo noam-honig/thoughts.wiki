@@ -23,7 +23,22 @@
    ```
 8. BackendMethod - TasksController
 9. authorization
-10. postgres
+      ```ts
+      @Entity<Task>("tasks", {
+            allowApiRead: Allow.authenticated,
+            allowApiUpdate: Allow.authenticated,
+            allowApiInsert: Roles.admin,
+            allowApiDelete: Roles.admin
+      })
+      ```
+      ```ts
+      @Fields.string({
+         validate: Validators.required,
+         allowApiUpdate: Roles.admin
+      })
+      title = '';
+      ```
+11. postgres
 
 
 ```sh
