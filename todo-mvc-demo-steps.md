@@ -3,6 +3,12 @@ git clone https://github.com/noam-honig/todo-mvc.git
 cd todo-mvc
 npm i
 ```
+**MongoDb**
+```sh
+git clone https://github.com/noam-honig/todo-mvc-mongo.git
+cd todo-mvc-mongo
+npm i
+```
 # intros
 ## Me
 1. Founder & CEO of Firefly Migration - my Day job.
@@ -74,7 +80,19 @@ export const remult = new Remult(axios);
    <span> {editingTask.error?.modelState?.title}</span>
    ```
 8. BackendMethod - TasksController
-9. authorization
+9. postgres
+   ```ts
+   import { MongoClient } from 'mongodb';
+   import { MongoDataProvider } from 'remult/remult-mongo';
+   app.use(remultExpress({
+     dataProvider: async () => {
+        const client = new MongoClient("mongodb://localhost:27017/local");
+        await client.connect();
+        return new MongoDataProvider(client.db('test'), client);
+    }
+   }));
+   ```
+10. authorization
       ```ts
       @Entity<Task>("tasks", {
             allowApiRead: Allow.authenticated,
