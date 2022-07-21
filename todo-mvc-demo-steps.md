@@ -95,7 +95,8 @@ export const remult = new Remult(axios);
    ```
 
 11. postgres
-
+12. auth
+13. **fix postgres before deployment**
 
 # Others:
 * Meteor - non standard build etc... no typing etc...
