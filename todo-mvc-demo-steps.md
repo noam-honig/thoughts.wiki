@@ -1,13 +1,13 @@
 setup!!!
-[] DELETE COOKIES
-[] DELETE TASKS TABLE IN POSTGRES
+* DELETE COOKIES
+* DELETE TASKS TABLE IN POSTGRES
 
 remember:
-[] Talk about proxy
-[] get user on the api
+* Talk about proxy
+* get user on the api
 
 Neglect:
-[] error info
+* error info
 
 
 ```sh
