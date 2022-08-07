@@ -3,6 +3,7 @@ setup!!!
 * DELETE TASKS TABLE IN POSTGRES
 
 remember:
+* index => api => task
 * Talk about proxy
 * get user on the api
 
