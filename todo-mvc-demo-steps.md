@@ -1,3 +1,15 @@
+setup!!!
+[] DELETE COOKIES
+[] DELETE TASKS TABLE IN POSTGRES
+
+remember:
+[] Talk about proxy
+[] get user on the api
+
+Neglect:
+[] error info
+
+
 ```sh
 git clone https://github.com/noam-honig/todo-mvc.git
 cd todo-mvc
