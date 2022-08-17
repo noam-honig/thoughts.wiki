@@ -1,7 +1,10 @@
-# Prepare:
-[] add enter in heroku on readme
-
 # Before start:
+```sh
+git clone https://github.com/noam-honig/angular-todo.git
+cd angular-todo
+npm i
+
+```
 * disable react snippets
 * drop task table on pg
 * delete COOKIES
