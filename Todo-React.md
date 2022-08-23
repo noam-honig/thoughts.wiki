@@ -5,11 +5,12 @@ cd angular-todo
 npm i
 
 ```
-* disable react snippets
+* disable angular snippets
 * drop task table on pg
 * delete COOKIES
-* delete heroku origin
+* git remote remove heroku
 * delete tasks.json
+* Delete shared and backend folders
 * make sure network tab has only method and s correctly scaled
 * Size the terminal window
 
