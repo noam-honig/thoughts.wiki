@@ -1,10 +1,11 @@
 # Before start:
 ```sh
-git clone https://github.com/noam-honig/angular-todo.git
-cd angular-todo
+git clone https://github.com/noam-honig/todo-app.git
+cd todo-app
 npm i
 
 ```
+* check if 127.0.0.1 works better than localhost
 * disable angular snippets
 * drop task table on pg
 * delete COOKIES
