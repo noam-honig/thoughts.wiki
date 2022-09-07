@@ -7,6 +7,8 @@ npm i
 ```
 * check if 127.0.0.1 works better than localhost
 * disable angular snippets
+* fix tab size to 2
+* active zen mode
 * drop task table on pg
 * delete COOKIES
 * git remote remove heroku
