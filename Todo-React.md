@@ -1,6 +1,7 @@
 # Prepare:
 * test insert with subscribe
 * remove console log
+* http request includes limit 200 and the subscribe action with client id
 
 
 # Before start:
