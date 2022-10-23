@@ -2,7 +2,7 @@
 * test insert with subscribe
 * remove console log
 * http request includes limit 200 and the subscribe action with client id
-
+* sign in as railway on laptop
 
 # Before start:
 ```sh
