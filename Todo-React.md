@@ -1,3 +1,7 @@
+# Prepare:
+-[] test insert with subscribe
+-[] remove console log
+
 # Before start:
 ```sh
 git clone https://github.com/noam-honig/todo-app
