@@ -1,6 +1,7 @@
 # Prepare:
--[] test insert with subscribe
--[] remove console log
+* test insert with subscribe
+* remove console log
+
 
 # Before start:
 ```sh
