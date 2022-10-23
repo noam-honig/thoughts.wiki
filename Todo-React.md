@@ -3,6 +3,7 @@
 * remove console log
 * http request includes limit 200 and the subscribe action with client id
 * sign in as railway on laptop
+* talk to yoni about post - should original array be already json complient or not
 
 # Before start:
 ```sh
