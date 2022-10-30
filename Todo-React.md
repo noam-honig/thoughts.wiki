@@ -1,9 +1,3 @@
-# Prepare:
-* test insert with subscribe
-* remove console log
-* http request includes limit 200 and the subscribe action with client id
-* sign in as railway on laptop
-* talk to yoni about post - should original array be already json complient or not
 
 # Before start:
 ```sh
@@ -12,18 +6,19 @@ cd todo-app
 npm i
 
 ```
-* check if 127.0.0.1 works better than localhost
+* Launch zoomit
 * disable gitlens
 * activate autohide
 * fix tab size to 2
-* active zen mode
+
 * drop task table on pg
-* delete COOKIES
+* delete COOKIES (3002)
 * git remote remove heroku
 * delete tasks.json
 * Delete shared and backend folders
 * make sure network tab has only method and s correctly scaled
 * Size the terminal window
+* active zen mode
 
 
 # חגי
