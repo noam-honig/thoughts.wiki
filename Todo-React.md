@@ -14,6 +14,7 @@ npm i
 ```
 * check if 127.0.0.1 works better than localhost
 * disable gitlens
+* activate autohide
 * fix tab size to 2
 * active zen mode
 * drop task table on pg
