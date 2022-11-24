@@ -8,14 +8,8 @@ npm i
 ```
 * Launch zoomit
 * disable gitlens
-* activate autohide
-* fix tab size to 2
-
 * drop task table on pg
-* delete COOKIES (3002)
-* git remote remove heroku
-* delete tasks.json
-* Delete shared and backend folders
+* delete COOKIES (5173)
 * make sure network tab has only method and s correctly scaled
 * Size the terminal window
 * active zen mode
